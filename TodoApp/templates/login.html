@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        .card {
+            width: 360px;
+            margin: 80px auto;
+            background: #fff;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; margin-bottom: 4px; }
+        .field input { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; cursor: pointer; }
+        .error { color: #c62828; margin-bottom: 10px; }
+        .hint { margin-top: 12px; font-size: 13px; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Login</h2>
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+        <form id="loginForm" method="post" action="/auth/login">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" required>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <div class="hint">
+            Create a user first by sending a <code>POST /auth/register</code> form request.
+        </div>
+    </div>
+    <script>
+        // If this page is opened from Live Server (:5500), post to FastAPI (:8000).
+        const form = document.getElementById("loginForm");
+        if (window.location.port === "5500") {
+            form.action = "http://127.0.0.1:8000/auth/login";
+        }
+    </script>
+</body>
+</html>
